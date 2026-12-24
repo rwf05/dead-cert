@@ -1,5 +1,7 @@
 # Dead Cert
 
+**Beta version.** The game is still being tested, so things will change and streaks may reset.
+
 A daily guessing game. Five questions a day, each with a number for an answer. Instead of one guess, you give a range: the tighter it is, the more you score, as long as the answer is inside.
 
 Then a horse runs along the scale and pulls up at the real answer.
@@ -17,7 +19,7 @@ Stopping scores at zero keeps the game friendly, but it means the rule is not st
 
 ## The crowd
 
-The crowd on the results page is simulated: 4,000 made-up players with different levels of knowledge and overconfidence. It is not real player data.
+The crowd on the results page is simulated: 4,000 made-up players with different levels of knowledge and overconfidence. On about one question in five they are much further out than they realise. "Strong" marks the top 20%. The settings are my assumptions, not real player data.
 
 ## Privacy
 
