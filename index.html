@@ -120,9 +120,16 @@ body{--silk:#5b2150}
 .stack .box{display:block}
 .stack .unit{position:absolute;top:calc(100% + 3px);left:1px;font-size:14px}
 .stack>div:last-child .unit{left:auto;right:1px;text-align:right}
+/* finger-sized handles on phones and tablets */
+@media(max-width:600px),(pointer:coarse){
+#viz{height:94px}
+#viz .h{width:44px;height:44px;margin-left:-22px;top:14px;border-width:5px}
+#viz .tick{top:64px}
+}
 @media(max-width:380px){.stack .unit{font-size:13px}}
 @media(max-width:350px){.readout{gap:4px}.readout>div{gap:5px}.box .num{padding-left:6px;padding-right:6px;width:calc(var(--n,7)*1ch + 16px)}.stack .unit{white-space:normal;width:max-content;max-width:104px}}
 .pts{white-space:nowrap}
+#streakChip{white-space:pre}
 .pts .sum{display:block}
 .scoreline .stamp{max-width:146px;font-size:16px;padding:9px 13px}
 .call{margin:8px 0 0;font:700 18px/1.3 var(--slab,inherit);text-wrap:balance}
@@ -458,7 +465,18 @@ const BANK = [
   {"b": 3, "d": 5, "t": "How many cups of tea do people in the UK drink every day?", "u": "million cups", "a": 100, "ans": "about 100 million", "lo": 0.1, "hi": 100000.0, "f": "That's roughly one and a half for every person in the country, babies included.", "s": "UK Tea & Infusions Association"},
   {"b": 3, "d": 5, "t": "How many stone blocks were used to build the Great Pyramid of Giza?", "u": "million blocks", "a": 2.3, "ans": "about 2.3 million", "lo": 0.001, "hi": 1000, "f": "They're thought to weigh about 2.5 tonnes each on average.", "s": "National Geographic"},
   {"b": 3, "d": 5, "t": "How much does the Great Pyramid of Giza weigh?", "u": "million tonnes", "a": 6, "ans": "about 6 million tonnes", "lo": 0.005, "hi": 5000, "f": "And nobody had a crane.", "s": "Wikipedia"},
-  {"b": 3, "d": 5, "t": "How many seconds was Queen Elizabeth II on the throne?", "u": "billion seconds", "a": 2.2275648, "ans": "about 2.23 billion", "lo": 0.001, "hi": 1000, "f": "That's 25,782 days, with 86,400 seconds in each.", "s": "Arithmetic"}
+  {"b": 3, "d": 5, "t": "How many seconds was Queen Elizabeth II on the throne?", "u": "billion seconds", "a": 2.2275648, "ans": "about 2.23 billion", "lo": 0.001, "hi": 1000, "f": "That's 25,782 days, with 86,400 seconds in each.", "s": "Arithmetic"},
+  // Special days: these only ever appear on the date in "on"
+  {"on": "2026-12-25", "d": 1, "t": "How tall is this year's Christmas tree in Trafalgar Square?", "u": "metres", "a": 21, "ans": "21 metres", "lo": 1, "hi": 1000, "f": "Oslo has sent London one every year since 1947. This one is about 75 and is called Jolly Cheery.", "s": "Westminster City Council, Nov 2026"},
+  {"on": "2026-12-25", "d": 2, "t": "How many years did Wham!'s Last Christmas take to first reach UK number one?", "u": "years", "a": 36, "ans": "36 years", "lo": 1, "hi": 1000, "f": "It came out in 1984 and got there on New Year's Day 2021. It had to wait until 2023 to be Christmas number one.", "s": "Official Charts Company"},
+  {"on": "2026-12-25", "d": 3, "t": "How long was the world's largest Christmas cracker?", "u": "metres", "a": 63.1, "ans": "63.1 metres", "lo": 1, "hi": 5000, "f": "Made in Chesham, Buckinghamshire, in 2001. The joke inside was presumably still terrible.", "s": "Guinness World Records"},
+  {"on": "2026-12-25", "d": 4, "t": "In The Twelve Days of Christmas, how many gifts do you get in total?", "u": "gifts", "a": 364, "ans": "364", "lo": 5, "hi": 50000.0, "f": "One for every day of the year except Christmas. Many of them are birds.", "s": "Arithmetic"},
+  {"on": "2026-12-25", "d": 5, "t": "How many mince pies do people in the UK eat each Christmas?", "u": "million pies", "a": 800, "ans": "about 800 million", "lo": 1, "hi": 100000.0, "f": "That's roughly a dozen each, so somebody is having yours. It's an estimate, and others vary.", "s": "Country Life; The Week"},
+  {"on": "2026-12-31", "d": 1, "t": "How much does a first class stamp cost at the end of 2026?", "u": "pence", "a": 180, "ans": "180p (£1.80)", "lo": 5, "hi": 5000, "f": "It was 76p in 2020.", "s": "Royal Mail prices; Citizens Advice"},
+  {"on": "2026-12-31", "d": 2, "t": "How many nights did Harry Styles play at Wembley Stadium in 2026?", "u": "nights", "a": 12, "ans": "12 nights", "lo": 1, "hi": 1000, "f": "A record for a single run. Coldplay held it before, with 10.", "s": "Guinness World Records, July 2026"},
+  {"on": "2026-12-31", "d": 3, "t": "How many goals were scored at the 2026 men's World Cup, not counting shootouts?", "u": "goals", "a": 308, "ans": "308", "lo": 10, "hi": 10000.0, "f": "The old record was 172, but this one had 40 more matches. The final had just one goal.", "s": "Opta Analyst; Al Jazeera"},
+  {"on": "2026-12-31", "d": 4, "t": "How far from Earth did the Artemis II astronauts get in April 2026?", "u": "miles", "a": 252756, "ans": "252,756 miles", "lo": 1000, "hi": 100000000.0, "f": "Further than anyone has ever been. They beat Apollo 13 by about 4,100 miles.", "s": "NASA; NBC, April 2026"},
+  {"on": "2026-12-31", "d": 5, "t": "How many people finished the 2026 London Marathon?", "u": "runners", "a": 59830, "ans": "59,830", "lo": 100, "hi": 100000000.0, "f": "The most at any marathon, ever. The winner was the first to run an official one in under two hours.", "s": "London Marathon Events"}
 ];
 const ROUND_LEN = 5, MISS_K = 30, FLOOR_K = 8; // truncated interval score; constants tuned so an honest ~80% range maximises expected points
 const LEVELS = [{n:'Safe bet',m:1},{n:'The favourite',m:1},{n:'Each way',m:1.5},{n:'Home straight',m:2},{n:'Long shot',m:3}];
@@ -502,17 +520,23 @@ const PINS={"1": [[1, "How many spaces are there around a standard Monopoly"],
   [8, "In a race with 34 horses"]], "5": [[1, "How many Greggs shops"],
   [3, "How many cups of tea"],
   [8, "How many stone blocks"]]};
+const SPECIALS={'2026-12-25':{n:'Christmas special',e:'\uD83C\uDF84'},'2026-12-31':{n:'The 2026 special',e:'\uD83C\uDF86'}};
+const special=()=>SPECIALS[S.seed];
 function deal(pool,day,d){
+  day-=Object.keys(SPECIALS).filter(k=>day>Date.parse(k)/864e5).length; // the normal running order waits while a special day is on
   const one=shuffled(pool.filter(i=>!BANK[i].b),'deck-'+d), k=(DAY0+1)%one.length;
   const run=one.slice(k).concat(one.slice(0,k), shuffled(pool.filter(i=>BANK[i].b===2),'deck2-'+d), shuffled(pool.filter(i=>BANK[i].b===3),'deck3-'+d));
   for(const [a,t] of PINS[d]||[]){const b=run.findIndex(i=>BANK[i].t.startsWith(t));[run[a],run[b]]=[run[b],run[a]]}
+  const own=BANK.filter(q=>q.on).map(q=>q.t); // a question used on a special day doesn't come round again
+  for(let i=run.length-1;i>=0;i--) if(own.includes(BANK[run[i]].t)) run.splice(i,1);
   return run[(((day-DAY0)%run.length)+run.length)%run.length];
 }
 function pickQuestions(seed){ // one question from each difficulty level
+  if(SPECIALS[seed]) return [1,2,3,4,5].map(d=>BANK.findIndex(q=>q.on===seed&&q.d===d));
   const date=/^(\d{4})-(\d\d)-(\d\d)$/.exec(seed), day=date&&Date.UTC(+date[1],date[2]-1,+date[3])/864e5;
   const r=mulberry32(seedFrom(seed)), out=[];
   for(let d=1;d<=5;d++){
-    const pool=BANK.map((q,i)=>i).filter(i=>BANK[i].d===d);
+    const pool=BANK.map((q,i)=>i).filter(i=>BANK[i].d===d&&!BANK[i].on);
     out.push(date?deal(pool,day,d):pool[Math.floor(r()*pool.length)]);
   }
   return out;
@@ -562,9 +586,12 @@ function scoreRange(q,lo,hi){
 }
 /* continuous red -> amber -> green scale from points */
 function col(p,a){return 'hsl('+Math.round(Math.max(0,Math.min(100,p))*1.2)+',68%,46%'+(a?' / '+a:'')+')'}
+const DEAD=85, STRONG=70; // points (before the multiplier) for a dead cert, and for the stamp just below it
+const isCert=r=>r.hit&&r.base>=DEAD;
 function emojiFor(r){
+  if(isCert(r)) return '\uD83D\uDC0E'; // a horse: only a dead cert gets one
   if(!r.hit) return r.base>=25?'\uD83D\uDFE7':'\uD83D\uDFE5';
-  return r.base>=80?'\uD83D\uDFE9':r.base>=50?'\uD83D\uDFE8':'\uD83D\uDFE7';
+  return r.base>=STRONG?'\uD83D\uDFE9':r.base>=50?'\uD83D\uDFE8':'\uD83D\uDFE7';
 }
 
 /* ---------- storage (best effort) ---------- */
@@ -576,6 +603,11 @@ function streak(){
   let n=0,d=new Date();
   if(!DB.history[dateKey(d)]) d.setDate(d.getDate()-1);
   while(DB.history[dateKey(d)]){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+/* every dead cert so far, worked out from the saved results, so rounds played before this was added count too */
+function certs(){
+  let n=0; for(const k in DB.history) n+=(DB.history[k].res||[]).filter(isCert).length;
   return n;
 }
 function lifetime(){
@@ -598,7 +630,8 @@ function dayLabel(){return new Date(S.seed+'T12:00').toLocaleDateString('en-GB',
 function header(){
   document.querySelector('header').classList.toggle('small',S.phase!=='intro');
   $('dateChip').textContent = dayLabel();
-  const st=streak(); $('streakChip').textContent = '\uD83D\uDD25 '+st;
+  const st=streak(); const dc=certs(), calm=S.phase==='intro'||S.phase==='done'; // while playing, the timer needs the room
+  $('streakChip').textContent = (calm&&dc?'\uD83D\uDC0E '+dc+'   ':'')+'\uD83D\uDD25 '+st;
 }
 function cloth(r){const c=col(r.base);return 'background:'+c+';border-color:'+c+';color:'+(r.base>=20?'#23141f':'#fff')}
 function dots(hide){ // hide: keep the current answer's colour a secret until the horse stops
@@ -636,7 +669,7 @@ function runClock(onEnd){
 
 function renderIntro(){
   $('game').innerHTML =
-   '<div class="qnum"><b>Today\u2019s round</b></div>'+
+   '<div class="qnum"><b>'+(special()?special().n+' '+special().e:'Today\u2019s round')+'</b></div>'+
    '<h2>Five questions. How sure are you?</h2>'+
    '<p class="hint">Adjust the bar until you think it only just holds the answer. The tighter it is, the more you score, as long as the answer is still inside.</p>'+
    '<p class="hint" id="timeNote"></p>'+
@@ -692,14 +725,17 @@ function renderGuess(){
   $('clockSlot').innerHTML=S.timed?'<div class="clock'+(S.idx===0?' fresh':'')+'" id="clock"><div><i id="clockBar"></i></div><b id="secs" role="timer" aria-label="Seconds left"></b></div>':'';
   fitUnits();
   const trk=$('trk'), viz=$('viz'), loIn=$('loIn'), hiIn=$('hiIn');
-  let drag=null;
+  let drag=null, at={lo:0,hi:0}; // at: where the handles are drawn, in pixels
   const posAt=x=>{const r=trk.getBoundingClientRect();return clamp((x-r.left)/r.width*1000,0,1000)};
   function paint(skip){
     const {lo,hi}=S.cur, a=posOf(q,lo), b=posOf(q,hi);
     if(skip!==loIn) loIn.value=fmtBox(lo);
     if(skip!==hiIn) hiIn.value=fmtBox(hi);
     const f=$('fill'); f.style.left=a/10+'%'; f.style.width=Math.max(0.4,(b-a)/10)+'%';
-    $('hl').style.left=a/10+'%'; $('hh').style.left=b/10+'%';
+    // when the range is tight, sit the handles side by side so both can always be grabbed
+    const W=trk.clientWidth, gap=$('hl').offsetWidth+2; let x=a/1000*W, y=b/1000*W;
+    if(y-x<gap){x=clamp((x+y-gap)/2,0,W-gap);y=x+gap}
+    at={lo:x,hi:y}; $('hl').style.left=x/W*100+'%'; $('hh').style.left=y/W*100+'%';
     $('hl').setAttribute('aria-valuenow',lo); $('hh').setAttribute('aria-valuenow',hi);
     const ratio=hi/lo;
     const mood=ratio<1.5?'very confident':ratio<4?'fairly confident':ratio<20?'not very sure':'barely a guess';
@@ -708,41 +744,37 @@ function renderGuess(){
   }
   function setLo(p){S.moved=true;S.cur={lo:Math.min(posToVal(q,p),S.cur.hi),hi:S.cur.hi};paint()}
   function setHi(p){S.moved=true;S.cur={lo:S.cur.lo,hi:Math.max(posToVal(q,p),S.cur.lo)};paint()}
-  function down(mode,e){
-    e.preventDefault();
-    drag={mode,x0:posAt(e.clientX),a0:posOf(q,S.cur.lo),b0:posOf(q,S.cur.hi)};
-    try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}
-  }
-  function pickHandle(e,dflt){
-    const a=$('hl').getBoundingClientRect(), b=$('hh').getBoundingClientRect();
-    const ax=a.left+a.width/2, bx=b.left+b.width/2;
-    if(bx-ax<30) return e.clientX<(ax+bx)/2?'lo':'hi';
-    return dflt;
-  }
-  $('hl').addEventListener('pointerdown',e=>down(pickHandle(e,'lo'),e));
-  $('hh').addEventListener('pointerdown',e=>down(pickHandle(e,'hi'),e));
   const jump=p=>{const m=Math.abs(p-posOf(q,S.cur.lo))<Math.abs(p-posOf(q,S.cur.hi))?'lo':'hi';if(m==='lo') setLo(p);else setHi(p);return m};
-  $('fill').addEventListener('pointerdown',e=>down('move',e));
-  trk.addEventListener('pointerdown',e=>{
-    if(e.target!==trk && !e.target.classList.contains('rail')) return;
-    down(jump(posAt(e.clientX)),e);
+  /* The whole strip listens, so a near miss still counts: close to a handle grabs that handle,
+     the middle of the bar slides the whole range, anywhere else brings the nearest end over. */
+  viz.addEventListener('pointerdown',e=>{
+    if(drag) return;
+    e.preventDefault();
+    const x=e.clientX-trk.getBoundingClientRect().left, p=posAt(e.clientX), dl=Math.abs(x-at.lo), dh=Math.abs(x-at.hi);
+    const reach=$('hl').offsetWidth/2+12;
+    let mode=Math.min(dl,dh)<=reach?(dl<dh?'lo':'hi'):x>at.lo&&x<at.hi?'move':jump(p);
+    drag={mode,id:e.pointerId,x0:p,cx:e.clientX,a0:posOf(q,S.cur.lo),b0:posOf(q,S.cur.hi)};
+    try{viz.setPointerCapture(e.pointerId)}catch(_){}
+    if(mode!=='move') $(mode==='lo'?'hl':'hh').classList.add('on');
   });
   viz.addEventListener('pointermove',e=>{
-    if(!drag) return;
-    const p=posAt(e.clientX);
-    if(drag.mode==='lo') setLo(p);
-    else if(drag.mode==='hi') setHi(p);
+    if(!drag||e.pointerId!==drag.id) return;
+    const d=(e.clientX-drag.cx)/trk.clientWidth*1000; // move by as much as the finger moves, so nothing jumps
+    if(!drag.slid&&Math.abs(e.clientX-drag.cx)<3) return;
+    drag.slid=true;
+    if(drag.mode==='lo') setLo(clamp(drag.a0+d,0,1000));
+    else if(drag.mode==='hi') setHi(clamp(drag.b0+d,0,1000));
     else {
-      if(Math.abs(p-drag.x0)>8) drag.slid=true;
-      const d=clamp(p-drag.x0,-drag.a0,1000-drag.b0);
-      S.cur={lo:posToVal(q,drag.a0+d),hi:posToVal(q,drag.b0+d)}; paint();
+      const m=clamp(d,-drag.a0,1000-drag.b0);
+      S.moved=true; S.cur={lo:posToVal(q,drag.a0+m),hi:posToVal(q,drag.b0+m)}; paint();
     }
   });
+  const letGo=()=>{drag=null;$('hl').classList.remove('on');$('hh').classList.remove('on')};
   viz.addEventListener('pointerup',()=>{ // a tap inside the bar, with no slide, moves the nearest end there
     if(drag&&drag.mode==='move'&&!drag.slid) jump(drag.x0);
-    drag=null;
+    letGo();
   });
-  viz.addEventListener('pointercancel',()=>{drag=null});
+  viz.addEventListener('pointercancel',letGo);
   for(const [id,key] of [['hl','lo'],['hh','hi']]) $(id).addEventListener('keydown',e=>{
     const step=(e.key==='ArrowRight'||e.key==='ArrowUp')?1:(e.key==='ArrowLeft'||e.key==='ArrowDown')?-1:0;
     if(!step) return; e.preventDefault();
@@ -818,6 +850,7 @@ function runRace(at,done){
 /* What the commentator says. Five lines each, so none comes up twice in a round */
 const CALLS={
   cert:{s:'Dead cert!',l:['You didn’t guess that. You knew.','The horse barely broke a sweat.','Suspiciously good. The stewards would like a word.','Take a bow. Then take another.','Someone’s been reading the back of cereal boxes.']},
+  clear:{s:'Clear winner',l:['Won by lengths. Superb stuff.','So nearly a dead cert. The horse is thrilled.','The crowd is on its feet.','That’s a proper good guess.','Barely needed the whip. Not that we’d use one.']},
   home:{s:'Safely home',l:['Never in doubt. Well, a little bit.','Polite applause from the stands.','Tidy. Very tidy.','That’ll do nicely.','A cool head and a steady gallop.']},
   got:{s:'Got there',l:['You gave it plenty of room to run.','You could park a horsebox in that range.','Scenic route, but you made it.','A win’s a win. Nobody mention the size of it.','Cautious. Your nan would approve.']},
   wide:{s:'Too wide',l:['You backed every horse in the race.','It was in there. So was everything else.','That’s not a range, that’s a racecourse.','Technically correct, the cheekiest kind of correct.','Next time, pick a side of the field.']},
@@ -825,7 +858,7 @@ const CALLS={
   missed:{s:'Wrong track',l:['Lovely run. Different race.','Your horse has been spotted in the car park.','Bold. Wrong, but bold.','It stopped for a carrot. It happens.','The horse is blaming the jockey.']}
 };
 function call(r){
-  const k=r.hit?(r.base>=80?'cert':r.base>=50?'home':r.base>0?'got':'wide'):r.base>0?'pipped':'missed', c=CALLS[k];
+  const k=r.hit?(isCert(r)?'cert':r.base>=STRONG?'clear':r.base>=50?'home':r.base>0?'got':'wide'):r.base>0?'pipped':'missed', c=CALLS[k];
   return {s:c.s,l:c.l[(seedFrom('call-'+S.seed+k)+S.idx)%c.l.length]};
 }
 
@@ -960,7 +993,7 @@ function nudge(rc){
   if(!rc) return '';
   const best=rc.rows.slice().sort((a,b)=>b.r.base-a.r.base)[0], n=rc.missed.length, great=best.r.hit&&best.r.base>=80;
   const kind=n===ROUND_LEN&&!rc.missed.some(x=>x.r.base>0)?'none':n?(great?'mixed':rc.top.r.base>0?'pipped':'missed'):great?(rc.rows[ROUND_LEN-1].r.base>=80?'wild':'nailed'):'all';
-  const pool=kind==='mixed'?BRAGS.mixed.concat(BRAGS[rc.top.r.base>0?'pipped':'missed']):BRAGS[kind];
+  const pool=(kind==='mixed'?BRAGS.mixed.concat(BRAGS[rc.top.r.base>0?'pipped':'missed']):BRAGS[kind]).filter(l=>isCert(best.r)||!l.includes('dead cert')); // no claiming a dead cert you didn't get
   const line=pool[seedFrom('brag-'+S.seed+rc.rows.map(x=>x.r.pts).join())%pool.length]; // depends on your scores, so friends get different lines
   return '\n'+line.replace('QX','\u0001').replace(/\bQ\b/,'Q'+((n?rc.top:best).i+1)).replace('\u0001','Q'+(best.i+1));
 }
@@ -1001,7 +1034,7 @@ function renderDone(){
   const lt=lifetime();
   const rc=recap();
   const tot=simulateCrowd(qs,S.seed), st=crowdStats(tot,total), qp=quip(st.pct,hits,S.seed,total);
-  const share='Dead Cert \u00B7 '+dayLabel()+' \u00B7 '+total+' pts'+(streak()>1?' \u00B7 \uD83D\uDD25 '+streak():'')+'\n'+S.results.map(emojiFor).join('')+'\n'+qp.t+' \u00B7 beat '+st.pct+'% of a simulated crowd'+nudge(rc)+'\n'+LINK;
+  const share='Dead Cert '+(special()?special().e+' ':'')+'\u00B7 '+dayLabel()+' \u00B7 '+total+' pts'+(streak()>1?' \u00B7 \uD83D\uDD25 '+streak():'')+'\n'+S.results.map(emojiFor).join('')+'\n'+qp.t+' \u00B7 beat '+st.pct+'% of a simulated crowd'+nudge(rc)+'\n'+LINK;
   const phone=!!navigator.share&&matchMedia('(pointer:coarse)').matches; // phones get the normal share menu
   let calib='';
   if(lt.total>=10){
@@ -1017,7 +1050,7 @@ function renderDone(){
    '<p class="beat">You beat <b>'+st.pct+'%</b> of the crowd</p>'+
    crowdChart(tot,total,st)+
    '<p class="crowdnote">Simulated crowd</p>'+
-   '<div class="row"><div class="stat"><b>'+hits+'/'+ROUND_LEN+'</b><span>got</span></div><div class="stat"><b>'+streak()+'</b><span>day streak</span></div><div class="stat"><b>'+Math.max(...S.results.map(r=>r.pts))+'</b><span>best answer</span></div></div>'+
+   '<div class="row"><div class="stat"><b>'+hits+'/'+ROUND_LEN+'</b><span>got</span></div><div class="stat"><b>'+streak()+'</b><span>day streak</span></div><div class="stat"><b>'+certs()+'</b><span>dead certs</span></div></div>'+
    '</div><div><div class="share" id="share">'+share.replace(/&/g,'&amp;')+'</div>'+
    learnt(rc)+
    calib+'</div></div>'+
