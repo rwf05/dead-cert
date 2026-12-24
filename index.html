@@ -196,8 +196,6 @@ body{--silk:#5b2150}
 .nextup{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:14px;color:var(--mute)}
 .nextup b{color:var(--ink);font-variant-numeric:tabular-nums}
 .nextup .btn{margin-top:0}
-.opt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:6px 0 -8px;font-size:14px;cursor:pointer}
-.opt input{width:18px;height:18px;accent-color:var(--acc)}
 .tiny{margin-top:16px;text-align:center;font-size:12px;color:var(--onpage)}
 
 /* timer in the header strip */
@@ -439,7 +437,28 @@ const BANK = [
   {"b": 2, "d": 4, "t": "How long does Jupiter take to go round the Sun?", "u": "Earth days", "a": 4331, "ans": "4,331 days", "lo": 50, "hi": 1000000.0, "f": "That's nearly 12 Earth years.", "s": "NASA"},
   {"b": 2, "d": 4, "t": "How long is the longest escalator on the London Underground?", "u": "metres", "a": 60, "ans": "60 m", "lo": 1, "hi": 5000, "f": "It's at Angel. The shortest, at Stratford, is 4.1 m.", "s": "Transport for London"},
   {"b": 2, "d": 4, "t": "How far is it by road from Land's End to John o' Groats, on the traditional route?", "u": "km", "a": 1407, "ans": "1,407 km (874 miles)", "lo": 30, "hi": 100000.0, "f": "In a straight line it's only 970 km.", "s": "Guinness World Records"},
-  {"b": 2, "d": 4, "t": "How many ways are there to choose six numbers from 59, as in the UK Lotto?", "u": "million ways", "a": 45.057474, "ans": "45,057,474", "lo": 0.05, "hi": 50000.0, "f": "Pick one set a week and you'd get through them all in about 860,000 years.", "s": "Arithmetic"}
+  {"b": 2, "d": 4, "t": "How many ways are there to choose six numbers from 59, as in the UK Lotto?", "u": "million ways", "a": 45.057474, "ans": "45,057,474", "lo": 0.05, "hi": 50000.0, "f": "Pick one set a week and you'd get through them all in about 860,000 years.", "s": "Arithmetic"},
+  // Batch 3, added 24 Dec 2026: sport, history, telly and general knowledge
+  {"b": 3, "d": 1, "t": "How many years did Queen Elizabeth II reign?", "u": "years", "a": 70, "ans": "70 years", "lo": 2, "hi": 2000, "f": "70 years and 214 days, the longest of any British monarch.", "s": "Guinness World Records"},
+  {"b": 3, "d": 1, "t": "In a standard game of darts, how many points does each player start on?", "u": "points", "a": 501, "ans": "501", "lo": 10, "hi": 50000.0, "f": "You have to get to exactly zero.", "s": "PDC Europe"},
+  {"b": 3, "d": 1, "t": "How many fences do the horses jump in the Grand National?", "u": "fences", "a": 30, "ans": "30", "lo": 1, "hi": 1000, "f": "There are only 16 on the course. They go round twice and jump 14 of them again.", "s": "Horse & Hound"},
+  {"b": 3, "d": 1, "t": "How many minutes does a football match last if it goes to extra time, ignoring stoppages?", "u": "minutes", "a": 120, "ans": "120", "lo": 5, "hi": 5000, "f": "Two halves of 45, then two of 15. Then penalties, then heartbreak.", "s": "Arithmetic"},
+  {"b": 3, "d": 2, "t": "How many laps are there in the Monaco Grand Prix?", "u": "laps", "a": 78, "ans": "78", "lo": 3, "hi": 3000, "f": "It has the shortest lap on the F1 calendar, so it has the most of them.", "s": "Formula 1"},
+  {"b": 3, "d": 2, "t": "How many episodes of Friends are there?", "u": "episodes", "a": 236, "ans": "236", "lo": 10, "hi": 10000.0, "f": "They ran over ten series, from 1994 to 2004.", "s": "Looper"},
+  {"b": 3, "d": 2, "t": "How far do darts players stand from the board?", "u": "metres", "a": 2.37, "ans": "2.37 m", "lo": 0.1, "hi": 100, "f": "That's 7 feet 9¼ inches. The line they stand behind is called the oche.", "s": "PDC Europe"},
+  {"b": 3, "d": 2, "t": "How tall was the Great Pyramid of Giza when it was first built?", "u": "metres", "a": 146.6, "ans": "about 146.6 m", "lo": 5, "hi": 5000, "f": "It was the tallest thing humans had built for more than 3,800 years.", "s": "Wikiwand"},
+  {"b": 3, "d": 3, "t": "How long did the Hundred Years' War last?", "u": "years", "a": 116, "ans": "116 years", "lo": 5, "hi": 5000, "f": "Nobody at the time was counting, clearly.", "s": "History.com"},
+  {"b": 3, "d": 3, "t": "How long is the Grand National, start to finish?", "u": "km", "a": 6.907, "ans": "6.907 km", "lo": 0.2, "hi": 500, "f": "That's about 4 miles and 2½ furlongs, with 30 fences in the way.", "s": "Sporting Life"},
+  {"b": 3, "d": 3, "t": "How long is one lap of the Monaco Grand Prix circuit?", "u": "km", "a": 3.337, "ans": "3.337 km", "lo": 0.1, "hi": 300, "f": "It's the shortest circuit on the F1 calendar.", "s": "Formula 1"},
+  {"b": 3, "d": 3, "t": "What do all the numbers around a dartboard add up to?", "u": "total", "a": 210, "ans": "210", "lo": 10, "hi": 10000.0, "f": "Every number from 1 to 20, once each.", "s": "Arithmetic"},
+  {"b": 3, "d": 4, "t": "In The Twelve Days of Christmas, how many gifts do you get in total?", "u": "gifts", "a": 364, "ans": "364", "lo": 5, "hi": 50000.0, "f": "One for every day of the year except Christmas. Many of them are birds.", "s": "Arithmetic"},
+  {"b": 3, "d": 4, "t": "How many houses did the Great Fire of London destroy?", "u": "houses", "a": 13200, "ans": "13,200", "lo": 100, "hi": 1000000.0, "f": "87 churches went too, along with the old St Paul's Cathedral.", "s": "London Museum"},
+  {"b": 3, "d": 4, "t": "How many days was Queen Elizabeth II on the throne?", "u": "days", "a": 25782, "ans": "25,782", "lo": 500, "hi": 1000000.0, "f": "Lady Jane Grey managed nine.", "s": "Wikipedia, list of British monarchy records"},
+  {"b": 3, "d": 4, "t": "In a race with 34 horses, how many different ways could first, second and third turn out?", "u": "ways", "a": 35904, "ans": "35,904", "lo": 500, "hi": 5000000.0, "f": "34 × 33 × 32. That's a full Grand National field.", "s": "Arithmetic"},
+  {"b": 3, "d": 5, "t": "How many cups of tea do people in the UK drink every day?", "u": "million cups", "a": 100, "ans": "about 100 million", "lo": 0.1, "hi": 100000.0, "f": "That's roughly one and a half for every person in the country, babies included.", "s": "UK Tea & Infusions Association"},
+  {"b": 3, "d": 5, "t": "How many stone blocks were used to build the Great Pyramid of Giza?", "u": "million blocks", "a": 2.3, "ans": "about 2.3 million", "lo": 0.001, "hi": 1000, "f": "They're thought to weigh about 2.5 tonnes each on average.", "s": "National Geographic"},
+  {"b": 3, "d": 5, "t": "How much does the Great Pyramid of Giza weigh?", "u": "million tonnes", "a": 6, "ans": "about 6 million tonnes", "lo": 0.005, "hi": 5000, "f": "And nobody had a crane.", "s": "Wikipedia"},
+  {"b": 3, "d": 5, "t": "How many seconds was Queen Elizabeth II on the throne?", "u": "billion seconds", "a": 2.2275648, "ans": "about 2.23 billion", "lo": 0.001, "hi": 1000, "f": "That's 25,782 days, with 86,400 seconds in each.", "s": "Arithmetic"}
 ];
 const ROUND_LEN = 5, MISS_K = 30, FLOOR_K = 8; // truncated interval score; constants tuned so an honest ~80% range maximises expected points
 const LEVELS = [{n:'Safe bet',m:1},{n:'The favourite',m:1},{n:'Each way',m:1.5},{n:'Home straight',m:2},{n:'Long shot',m:3}];
@@ -462,9 +481,31 @@ function shuffled(pool,seed){
 /* Running order for each level: batch 1 in the order it started on 23 Dec 2026, then batch 2, then round again.
    A new batch goes on the end, so adding questions never changes the days already set. */
 const DAY0=Date.UTC(2026,11,23)/864e5;
+// Questions pinned to a day (23 Dec = 0). Whatever was there swaps places with the pinned one, so nothing is lost or repeated
+const PINS={"1": [[1, "How many spaces are there around a standard Monopoly"],
+  [5, "How many fences do the horses"],
+  [7, "How many years did Queen Elizabeth"],
+  [9, "In a standard game of darts"]], "2": [[1, "How many rooms does Buckingham"],
+  [2, "How many seats does Wembley"],
+  [4, "How many episodes of Friends"],
+  [6, "How long was the Titanic"],
+  [7, "How many laps are there in the Monaco"],
+  [9, "How far do darts players"],
+  [11, "How tall was the Great Pyramid"]], "3": [[1, "How high is Ben Nevis"],
+  [2, "What is the average speed of a London Tube"],
+  [3, "How long did the Hundred Years"],
+  [6, "How long is the Grand National"],
+  [7, "How long is Hadrian"],
+  [10, "How long is one lap of the Monaco"]], "4": [[1, "How many days old are you"],
+  [2, "In The Twelve Days of Christmas"],
+  [3, "How many houses did the Great Fire"],
+  [8, "In a race with 34 horses"]], "5": [[1, "How many Greggs shops"],
+  [3, "How many cups of tea"],
+  [8, "How many stone blocks"]]};
 function deal(pool,day,d){
   const one=shuffled(pool.filter(i=>!BANK[i].b),'deck-'+d), k=(DAY0+1)%one.length;
-  const run=one.slice(k).concat(one.slice(0,k), shuffled(pool.filter(i=>BANK[i].b===2),'deck2-'+d));
+  const run=one.slice(k).concat(one.slice(0,k), shuffled(pool.filter(i=>BANK[i].b===2),'deck2-'+d), shuffled(pool.filter(i=>BANK[i].b===3),'deck3-'+d));
+  for(const [a,t] of PINS[d]||[]){const b=run.findIndex(i=>BANK[i].t.startsWith(t));[run[a],run[b]]=[run[b],run[a]]}
   return run[(((day-DAY0)%run.length)+run.length)%run.length];
 }
 function pickQuestions(seed){ // one question from each difficulty level
@@ -549,7 +590,7 @@ const hot=window.claude&&window.claude.hot;
 let S;
 function newRound(mode){
   const seed = mode==='daily' ? dateKey() : 'practice-'+Math.random().toString(36).slice(2);
-  return {v:2,mode,seed,idx:0,phase:mode==='daily'?'intro':'guess',results:[],cur:null,timed:mode==='daily'&&!DB.noTimer,endsAt:0};
+  return {v:2,mode,seed,idx:0,phase:mode==='daily'?'intro':'guess',results:[],cur:null,timed:mode==='daily',endsAt:0};
 }
 function Q(){return scaled(BANK[pickQuestions(S.seed)[S.idx]],S.seed)}
 
@@ -600,11 +641,8 @@ function renderIntro(){
    '<p class="hint">Adjust the bar until you think it only just holds the answer. The tighter it is, the more you score, as long as the answer is still inside.</p>'+
    '<p class="hint" id="timeNote"></p>'+
    '<button class="btn" id="go">Start</button>'+
-   '<label class="opt"><input type="checkbox" id="noTimer"'+(S.timed?'':' checked')+'> Play without the timer</label>'+
    '<p class="betanote">This is a beta, so I\u2019m still changing things. Your streak may reset at some point.</p>';
-  const note=()=>{$('timeNote').textContent=S.timed?'You get '+Math.min(...TIMES)+' to '+Math.max(...TIMES)+' seconds for each question. If time runs out, your range locks in as it is.':'No timer. Take as long as you like.'};
-  note();
-  $('noTimer').onchange=e=>{S.timed=!e.target.checked;DB.noTimer=e.target.checked;save(DB);note()};
+  $('timeNote').textContent='You get '+Math.min(...TIMES)+' to '+Math.max(...TIMES)+' seconds for each question. If time runs out, your range locks in as it is.';
   $('go').onclick=()=>{S.phase='guess';render()};
 }
 
@@ -638,6 +676,7 @@ addEventListener('resize',fitUnits);
 if(document.fonts) document.fonts.ready.then(fitUnits);
 function renderGuess(){
   const q=Q();
+  if(S.asked!==q.t){S.cur=null;S.asked=q.t} // a fresh bar if the question was swapped since the last visit
   if(!S.cur) S.cur={lo:q.lo,hi:q.hi};
   $('game').innerHTML = dots()+
    qline()+
